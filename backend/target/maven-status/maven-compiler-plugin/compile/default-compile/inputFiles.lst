@@ -1,0 +1,13 @@
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/controller/UserController.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/controller/OrderController.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/service/UserService.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/repository/OrderRepository.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/entity/Order.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/CrudBackendApplication.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/repository/UserRepository.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/repository/ProductRepository.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/entity/User.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/controller/ProductController.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/service/ProductService.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/service/OrderService.java
+/home/daisy/CRUD_IA/backend/src/main/java/com/crud/backend/entity/Product.java

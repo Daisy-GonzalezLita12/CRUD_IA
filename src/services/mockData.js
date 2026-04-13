@@ -144,25 +144,23 @@ export async function fetchRecords ({ page = 1, perPage = 20, search = '', categ
  * POST /api/users - Crear usuario
  */
 export async function createUser (userData) {
-  await delay(Math.random() * 300 + 400)
+  try {
+    const response = await fetch('http://localhost:8080/api/users', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(userData)
+    });
 
-  // Validación simulada
-  if (!userData.nombre || !userData.email) {
-    throw new Error('Nombre y email son obligatorios')
-  }
-
-  if (userData.email && !userData.email.includes('@')) {
-    throw new Error('El formato del email no es válido')
-  }
-
-  return {
-    success: true,
-    message: 'Usuario creado exitosamente',
-    data: {
-      id: Math.floor(Math.random() * 10000) + 1000,
-      ...userData,
-      createdAt: new Date().toISOString()
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || 'Error al crear usuario');
     }
+
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || 'Error de conexión con el servidor');
   }
 }
 
@@ -170,25 +168,23 @@ export async function createUser (userData) {
  * POST /api/products - Crear producto
  */
 export async function createProduct (productData) {
-  await delay(Math.random() * 300 + 400)
+  try {
+    const response = await fetch('http://localhost:8080/api/products', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(productData)
+    });
 
-  if (!productData.nombre || !productData.precio) {
-    throw new Error('Nombre y precio son obligatorios')
-  }
-
-  if (isNaN(productData.precio) || Number(productData.precio) <= 0) {
-    throw new Error('El precio debe ser un número positivo')
-  }
-
-  return {
-    success: true,
-    message: 'Producto creado exitosamente',
-    data: {
-      id: Math.floor(Math.random() * 10000) + 1000,
-      ...productData,
-      precio: Number(productData.precio),
-      createdAt: new Date().toISOString()
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || 'Error al crear producto');
     }
+
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || 'Error de conexión con el servidor');
   }
 }
 
@@ -196,27 +192,23 @@ export async function createProduct (productData) {
  * POST /api/orders - Crear orden
  */
 export async function createOrder (orderData) {
-  await delay(Math.random() * 300 + 400)
+  try {
+    const response = await fetch('http://localhost:8080/api/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(orderData)
+    });
 
-  if (!orderData.cliente || !orderData.producto || !orderData.cantidad) {
-    throw new Error('Cliente, producto y cantidad son obligatorios')
-  }
-
-  if (isNaN(orderData.cantidad) || Number(orderData.cantidad) <= 0) {
-    throw new Error('La cantidad debe ser un número positivo')
-  }
-
-  return {
-    success: true,
-    message: 'Orden creada exitosamente',
-    data: {
-      id: `ORD-${Math.floor(Math.random() * 100000)}`,
-      ...orderData,
-      cantidad: Number(orderData.cantidad),
-      total: Number(orderData.cantidad) * (Number(orderData.precioUnitario) || 0),
-      estado: 'Pendiente',
-      createdAt: new Date().toISOString()
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || 'Error al crear orden');
     }
+
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || 'Error de conexión con el servidor');
   }
 }
 
